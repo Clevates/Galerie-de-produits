@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galerie Produits</title>
+
+<style>
+/* ================= VARIABLES ================= */
+:root {
+  --bg: #f5f7fa;
+  --text: #111;
+  --card: #ffffff;
+  --accent: #6c5ce7;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --text: #f1f5f9;
+  --card: #1e293b;
+  --accent: #a78bfa;
+}
+
+/* ================= GLOBAL ================= */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.4s;
+}
+
+/* ================= HEADER ================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+}
+
+.toggle {
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-weight: bold;
+}
+
+/* ================= GRID ================= */
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  padding: 40px;
+}
+
+/* ================= CARD ================= */
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.4s;
+  opacity: 0;
+  transform: translateY(30px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* animation fade-in */
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* hover effet */
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+/* image */
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* content */
+.card-content {
+  padding: 20px;
+}
+
+.card h3 {
+  margin: 0;
+}
+
+.price {
+  color: var(--accent);
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+button.buy {
+  margin-top: 15px;
+  padding: 10px;
+  border: none;
+  width: 100%;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button.buy:hover {
+  opacity: 0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🛍️ Boutique</h2>
+  <button class="toggle">🌙 Mode sombre</button>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <img src="redmagic-10-pro.jpg">
+    <div class="card-content">
+      <h3>Red Magic 10 Pro</h3>
+      <p>16 Go RAM 512 Go SSD 144Hz</p>
+      <div class="price">750€</div>
+      <button class="buy">Acheter</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="Asus-ROG-G752VS.webp">
+    <div class="card-content">
+      <h3>Asus ROG G752VS</h3>
+      <p>32 Go RAM 1 To SSD 165Hz</p>
+      <div class="price">1200€</div>
+      <button class="buy">Acheter</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="1755689071-9964-card.webp">
+    <div class="card-content">
+      <h3>Casque Audio</h3>
+      <p>Son immersif haute qualité</p>
+      <div class="price">199€</div>
+      <button class="buy">Acheter</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ================= DARK MODE ================= */
+const toggleBtn = document.querySelector(".toggle");
+
+toggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+
+  toggleBtn.textContent = document.body.classList.contains("dark")
+    ? "☀️ Mode clair"
+    : "🌙 Mode sombre";
+});
+
+/* ================= FADE-IN ANIMATION ================= */
+const cards = document.querySelectorAll(".card");
+
+window.addEventListener("load", () => {
+  cards.forEach((card, index) => {
+    setTimeout(() => {
+      card.classList.add("show");
+    }, index * 200);
+  });
+});
+</script>
+
+</body>
+</html>
